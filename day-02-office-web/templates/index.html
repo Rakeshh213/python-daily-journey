@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Office Employee Directory</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Office Employee Directory</h1>
+            <p>Add, view, and manage team members (saved in SQLite backend)</p>
+        </header>
+
+        <section class="card">
+            <h2>Add New Employee</h2>
+            <form action="/add" method="POST" class="form-grid">
+                <input type="text" name="name" placeholder="Full Name" required>
+                <input type="text" name="role" placeholder="Role (e.g. Developer)" required>
+                <input type="text" name="department" placeholder="Department (e.g. IT)" required>
+                <input type="email" name="email" placeholder="Work Email" required>
+                <button type="submit" class="btn-add">Add Employee</button>
+            </form>
+        </section>
+
+        <section class="card">
+            <h2>Team Members ({{ employees|length }})</h2>
+            {% if employees %}
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Role</th>
+                            <th>Department</th>
+                            <th>Email</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for emp in employees %}
+                        <tr>
+                            <td>{{ emp.name }}</td>
+                            <td>{{ emp.role }}</td>
+                            <td><span class="badge">{{ emp.department }}</span></td>
+                            <td>{{ emp.email }}</td>
+                            <td>
+                                <form action="/delete/{{ emp.id }}" method="POST">
+                                    <button type="submit" class="btn-delete">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <p class="empty">No employees added yet. Use the form above to add one!</p>
+            {% endif %}
+        </section>
+    </div>
+</body>
+</html>
